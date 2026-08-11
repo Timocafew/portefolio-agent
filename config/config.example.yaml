@@ -1,0 +1,38 @@
+# Copie ce fichier en config.yaml et remplis tes valeurs.
+# Ne commite jamais config.yaml (secrets) dans un repo public.
+
+anthropic_api_key: "sk-ant-..."      # pour la synthèse quotidienne (briefing.py)
+newsapi_key: ""                        # newsapi.org (actu géopolitique) - optionnel
+telegram_bot_token: ""                 # voir modules/notify.py pour la procédure
+telegram_chat_id: ""
+
+portfolio_csv: "data/portfolio.csv"
+
+alerts:
+  price_drop_pct: 5        # alerte si une position chute de X% dans la journée
+  price_gain_pct: 8        # alerte si une position monte de X% dans la journée
+  volatility_window_days: 14
+
+technical:
+  rsi_period: 14
+  rsi_oversold: 30          # signal "point d'entrée potentiel"
+  rsi_overbought: 70
+  sma_short: 20
+  sma_long: 50
+
+commodities_watch:          # tickers Yahoo Finance à surveiller pour la corrélation
+  - "CL=F"    # pétrole WTI
+  - "GC=F"    # or
+  - "NG=F"    # gaz naturel
+
+geopolitics_keywords:
+  - "sanctions"
+  - "OPEC"
+  - "tensions"
+  - "central bank"
+  - "défense"
+  - "semi-conducteurs"
+  - "export controls"
+  - "drones militaires"
+  - "budget militaire"
+  - "cybersécurité"

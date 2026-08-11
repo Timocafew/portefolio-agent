@@ -1,0 +1,4 @@
+ticker,type,quantity,avg_buy_price,currency
+AAPL,stock,10,185.30,USD
+VWCE.DE,etf,25,102.10,EUR
+BTC,crypto,0.15,58000,USD

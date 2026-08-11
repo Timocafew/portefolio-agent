@@ -1,0 +1,54 @@
+name: Briefing quotidien portefeuille
+
+on:
+  schedule:
+    # 7h Paris (UTC+1 hiver / UTC+2 été) -> ajuste selon la saison, GitHub cron est en UTC
+    - cron: "0 6 * * 1-5"   # 6h UTC, du lundi au vendredi
+  workflow_dispatch: {}       # permet de le lancer manuellement depuis l'app/site GitHub
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Générer config.yaml depuis les secrets
+        run: |
+          cat > config/config.yaml << EOF
+          anthropic_api_key: "${{ secrets.ANTHROPIC_API_KEY }}"
+          newsapi_key: "${{ secrets.NEWSAPI_KEY }}"
+          telegram_bot_token: "${{ secrets.TELEGRAM_BOT_TOKEN }}"
+          telegram_chat_id: "${{ secrets.TELEGRAM_CHAT_ID }}"
+          portfolio_csv: "data/portfolio.csv"
+          alerts:
+            price_drop_pct: 5
+            price_gain_pct: 8
+            volatility_window_days: 14
+          technical:
+            rsi_period: 14
+            rsi_oversold: 30
+            rsi_overbought: 70
+            sma_short: 20
+            sma_long: 50
+          commodities_watch:
+            - "CL=F"
+            - "GC=F"
+            - "NG=F"
+          geopolitics_keywords:
+            - "défense"
+            - "semi-conducteurs"
+            - "export controls"
+            - "drones militaires"
+            - "budget militaire"
+            - "sanctions"
+          EOF
+
+      - name: Lancer le briefing
+        run: python3 main.py
